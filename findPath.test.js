@@ -23,3 +23,16 @@ test("findPath returns an array with verticy values of shortest path found", () 
     [3, 3],
   ]);
 });
+
+test("findPath returns an array with a single verticy value when we pass it while endPos = startPos", () => {
+  const visited = new Set();
+  const visitedParent = new Map();
+
+  visited.add("0,0");
+  visitedParent.set("0,0", null);
+
+  let returnArr = findPath([0, 0], visited, visitedParent);
+  console.log(returnArr);
+
+  expect(returnArr.reverse()).toEqual([[0, 0]]);
+});
