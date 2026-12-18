@@ -1,5 +1,6 @@
 import generateNextMoves from "./generateNextMoves.js";
 import findPath from "./findPath.js";
+import { QueueList } from "./queueList.js";
 
 function knightMoves(startPos, endPos) {
   //logic
