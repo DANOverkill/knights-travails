@@ -1,6 +1,5 @@
-import generateNextMoves from "./generateNextMoves.js";
-import findPath from "./findPath.js";
 import { QueueList } from "./queueList.js";
+import findShortestPath from "./findShortestPath.js";
 
 function knightMoves(startPos, endPos) {
   //logic
@@ -13,20 +12,5 @@ function knightMoves(startPos, endPos) {
 
   return shortestPath;
 }
-
-const findShortestPath = (startPos, endPos, queue, visited, visitedParent, arr = []) => {
-  if (visited.has(endPos.toString())) {
-    arr = findPath(endPos, visited, visitedParent).reverse();
-    console.log(arr);
-    return arr;
-  } else {
-    let newMoves = generateNextMoves(startPos, visited, visitedParent);
-    for (let i = 0; i < newMoves.length; i++) {
-      queue.inQueue(newMoves[i]);
-    }
-    queue.deQueue();
-    return findShortestPath(queue.getRootValue(), endPos, queue, visited, visitedParent, arr);
-  }
-};
 
 export default knightMoves;
