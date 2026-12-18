@@ -8,23 +8,26 @@ function knightMoves(startPos, endPos) {
   const visitedParent = new Map();
   visited.add(startPos.toString());
   visitedParent.set(startPos.toString(), null);
-
-  let shortestPath = findShortestPath(startPos, endPos, visited, visitedParent);
+  let queue = new QueueList(startPos);
+  let shortestPath = findShortestPath(queue.getRootValue(), endPos, queue, visited, visitedParent);
 
   return shortestPath;
 }
 
-const findShortestPath = (startPos, endPos, visited, visitedParent) => {
+const findShortestPath = (startPos, endPos, queue, visited, visitedParent, arr = []) => {
   if (visited.has(endPos.toString())) {
-    return findPath(endPos, visited, visitedParent).reverse();
-  }
-
-  let newMovesArray = generateNextMoves(startPos, visited, visitedParent);
-  console.log(newMovesArray);
-  for (let i = 0; i < newMovesArray.length; i++) {
-    if (newMovesArray[i].toString() === endPos.toString())
-      return findShortestPath(newMovesArray[i], endPos, visited, visitedParent);
-    return findShortestPath(newMovesArray[i], endPos, visited, visitedParent);
+    arr = findPath(endPos, visited, visitedParent).reverse();
+  } else {
+    let newMoves = generateNextMoves(startPos, visited, visitedParent);
+    for (let i = 0; i < newMoves.length; i++) {
+      queue.inQueue(newMoves[i]);
+    }
+    queue.deQueue();
+    if (!visited.has(endPos.toString())) {
+      findShortestPath(queue.getRootValue(), endPos, queue, visited, visitedParent, arr);
+    } else {
+      return arr;
+    }
   }
 };
 
