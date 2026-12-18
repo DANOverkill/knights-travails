@@ -1,5 +1,5 @@
-import findPath from "./findPath.js";
-import generateNextMoves from "./generateNextMoves.js";
+import findPath from "../findPath.js";
+import generateNextMoves from "../generateNextMoves.js";
 
 test("findPath returns an array with verticy values of shortest path found", () => {
   const visited = new Set();

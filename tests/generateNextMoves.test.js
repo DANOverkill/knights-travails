@@ -1,4 +1,4 @@
-import generateNextMoves from "./generateNextMoves.js";
+import generateNextMoves from "../generateNextMoves.js";
 
 test("generateNextMoves adds only vertexes that were not previouslly visited", () => {
   const visited = new Set();

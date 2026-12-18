@@ -1,6 +1,6 @@
-import { ListNode, QueueList } from "./queueList.js";
-import findPath from "./findPath.js";
-import generateNextMoves from "./generateNextMoves.js";
+import { ListNode, QueueList } from "../queueList.js";
+import findPath from "../findPath.js";
+import generateNextMoves from "../generateNextMoves.js";
 
 test("ListNode works with arrays", () => {
   let newNode = new ListNode([0, 0]);
@@ -83,11 +83,7 @@ test("Queue list adds a new set of next moves properly, starting from the middle
 first we generate next moves as we would in knighmoves,
 but unlike in our current implementation we can run these 
 as we pass the result into the queue*/
-  let newMoves = generateNextMoves(
-    queue.getRootValue(),
-    visited,
-    visitedParent,
-  );
+  let newMoves = generateNextMoves(queue.getRootValue(), visited, visitedParent);
   for (let i = 0; i < newMoves.length; i++) {
     queue.inQueue(newMoves[i]);
   }
