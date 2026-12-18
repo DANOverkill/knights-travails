@@ -9,28 +9,21 @@ function knightMoves(startPos, endPos) {
   visitedParent.set(startPos.toString(), null);
 
   let shortestPath = findShortestPath(startPos, endPos, visited, visitedParent);
-  //   console.log(shortestPath);
-  //return the amount of moves for the shortest path and every verticy visited to get there
+
   return shortestPath;
 }
 
 const findShortestPath = (startPos, endPos, visited, visitedParent) => {
   if (visited.has(endPos.toString())) {
-    let array = findPath(endPos, visited, visitedParent).reverse();
-    return array;
-  } else {
-    let newMovesArray = generateNextMoves(startPos, visited, visitedParent);
-    console.log(newMovesArray);
-    if (newMovesArray.some((pos) => pos.toString() === endPos.toString())) {
-      let array = findPath(endPos, visited, visitedParent).reverse();
-      return array;
-    } else {
-      newMovesArray.forEach((element) => {
-        // console.log(element);
-        let result = findShortestPath(element, endPos, visited, visitedParent);
-        return result;
-      });
-    }
+    return findPath(endPos, visited, visitedParent).reverse();
+  }
+
+  let newMovesArray = generateNextMoves(startPos, visited, visitedParent);
+  console.log(newMovesArray);
+  for (let i = 0; i < newMovesArray.length; i++) {
+    if (newMovesArray[i].toString() === endPos.toString())
+      return findShortestPath(newMovesArray[i], endPos, visited, visitedParent);
+    return findShortestPath(newMovesArray[i], endPos, visited, visitedParent);
   }
 };
 
