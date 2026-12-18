@@ -8,11 +8,21 @@ The goal is to traverse the the chessboard to find the shortest route between tw
 
 ## Table of Content
 
+[Running the Driver ](#running-the-driver)
+
 [Project Instructions](#project-instructions)
 
 [Multiple shortest paths](#multiple-shortest-paths)
 
 [NPM Packages and Scripts](#npm-packages-and-scripts)
+
+## Running the Driver
+
+In order to run the driver to see example output use terminal to navigate to project folder, then run:
+
+```bash
+node main.js
+```
 
 # Project Instructions
 
