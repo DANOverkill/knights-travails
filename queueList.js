@@ -4,7 +4,7 @@ class ListNode {
     this.next = null;
   }
   getValue() {
-    return this.node.data;
+    return this.node;
   }
 }
 
@@ -42,9 +42,9 @@ class QueueList {
   }
 
   getNode(value, root = this.root) {
-    if (root === null) return;
+    if (root === null) return false;
     else {
-      if (root.getValue() === value) return root;
+      if (root.getValue().toString() === value.toString()) return root;
       else {
         return this.getNode(value, root.next);
       }
@@ -52,15 +52,16 @@ class QueueList {
   }
   getRootValue() {
     if (this.root === null) return null;
-    else return this.root.node.data;
+    else return this.root.node;
   }
 
   print(root = this.root, print = "") {
     if (root === null) return "";
     else {
-      if (root.next === null) print = print + `(${root.getValue()}) --> null`;
+      if (root.next === null)
+        print = print + `(${JSON.stringify(root.getValue())}) --> null`;
       else {
-        print = print + `(${root.getValue()}) --> `;
+        print = print + `(${JSON.stringify(root.getValue())}) --> `;
         return this.print(root.next, print);
       }
       return print;
