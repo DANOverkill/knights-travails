@@ -5,10 +5,10 @@ const findPath = (endPos, visited, visitedParent, arr = []) => {
     return arr;
   }
   let currentVerticy = endPos;
-  let previousVeticy = visitedParent.get(endPos.toString());
+  let previousVerticy = visitedParent.get(endPos.toString());
   arr.push(currentVerticy);
   return findPath(
-    previousVeticy.split(",").map(Number),
+    previousVerticy.split(",").map(Number),
     visited,
     visitedParent,
     arr,
