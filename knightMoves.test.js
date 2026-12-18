@@ -10,9 +10,8 @@ test("knightMoves correctly returns an array with verticy values of shortest pat
 
 test.skip("knightMoves correctly returns an array with verticy values of shortest path found", () => {
   expect(knightMoves([4, 5], [4, 3])).toEqual([
-    [2, 6],
-    [1, 4],
-    [2, 2],
+    [4, 5],
+    [2, 4],
     [4, 3],
   ]);
 });
